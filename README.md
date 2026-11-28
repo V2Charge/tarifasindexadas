@@ -61,7 +61,8 @@ día a partir de las 21:00** deja todas las tarifas cerradas para mañana.
 
 ## Uso de la API
 
-- Sin autenticación. Respuestas JSON. Precios en **€/kWh sin impuestos**, horas en hora peninsular.
+- Sin autenticación. Respuestas JSON. Precios en **€/kWh**, sin impuestos (`compra_eur_kwh`) y con impuestos
+  (`compra_con_impuestos_eur_kwh`), horas en hora peninsular.
 - **Límite: 30 peticiones por minuto por IP.** Si se supera, `429` con cabecera `Retry-After` (segundos de espera).
 - Los precios cambian como mucho una vez al día: guarda la respuesta y reutilízala.
 - Opcional: identifica tu integración con la cabecera `X-API-Key: <tu-identificador>` (no es secreta).
@@ -125,9 +126,9 @@ Redes, sin IVA):
 Sin sufijo = ciclo diario; `-SEMANAL` = ciclo semanal.
 
 Países Bajos: contrato dinámico (hora de Ámsterdam, sin periodos) por tramo de consumo anual: `NL` (hasta
-10.000 kWh/año), `NL-SCHIJF3` (10–50 MWh), `NL-SCHIJF4` (50 MWh – 10 GWh) y `NL-SCHIJF5` (más de 10 GWh). Cada
-hora incluye además `compra_con_impuestos_eur_kwh`, con energiebelasting y btw, el precio que publican las
-comercializadoras dinámicas para hogares. No incluye costes fijos (netbeheer, vastrecht).
+10.000 kWh/año), `NL-SCHIJF3` (10–50 MWh), `NL-SCHIJF4` (50 MWh – 10 GWh) y `NL-SCHIJF5` (más de 10 GWh). En la
+web neerlandesa se muestra por defecto el precio con energiebelasting y btw (`compra_con_impuestos_eur_kwh`), que es
+el que publican allí las comercializadoras dinámicas. No incluye costes fijos (netbeheer, vastrecht).
 
 Dinamarca (`DK-RADIUS`, `DK-CERIUS`, `DK-N1`… por distribuidor), Estonia (`EE-VORK1/2/4/5`), Letonia
 (`LV-PAMATA`, `LV-SPECIALAIS`), Lituania (`LT-STANDARTINIS-1/2/4`, `LT-EFEKTYVUS-1/2/4`, `LT-NAMAI-1/2`) y Austria
@@ -135,18 +136,24 @@ Dinamarca (`DK-RADIUS`, `DK-CERIUS`, `DK-N1`… por distribuidor), Estonia (`EE-
 por kWh de cada franja, en hora local. Sin cuotas fijas.
 
 Francia (`FR-CU4` cliente «Base», `FR-MU4` cliente «Heures creuses», `FR-LU`): parte de energía del TURPE 7 en 4
-franjas (horas punta/valle × invierno noviembre–marzo / verano) y accise; horas valle 22–6 h por defecto (Enedis
+franjas (horas punta/valle × invierno noviembre–marzo / verano); horas valle 22–6 h por defecto (Enedis
 las fija para cada contador). Suecia (`SE3-ELLEVIO`, `SE3-VATTENFALL-T4`, `SE4-EON-SYD-VILLA`…): zona SE1–SE4 +
-distribuidora, con överföringsavgift y energiskatt; peajes en coronas pasados a € con el cambio del BCE.
-Finlandia (`FI-CARUNA-YLEIS`, `FI-ELENIA-YO`, `FI-HELEN-AIKA`…): siirtomaksu de cada distribuidora y sähkövero.
-Italia (`IT-DOMESTICO`): PUN Index GME horario + pérdidas, transporte, oneri ASOS/ARIM y accise; `period` es la
+distribuidora, con överföringsavgift; peajes en coronas pasados a € con el cambio del BCE.
+Finlandia (`FI-CARUNA-YLEIS`, `FI-ELENIA-YO`, `FI-HELEN-AIKA`…): siirtomaksu de cada distribuidora.
+Italia (`IT-DOMESTICO`): PUN Index GME horario + pérdidas, transporte y oneri ASOS/ARIM; `period` es la
 fascia F1/F2/F3 y `venta_eur_kwh` el PUN. Fonte PUN: Gestore dei Mercati Energetici S.p.A.
 
 `GET /v1/countries` devuelve los países con su nombre, idioma, zona horaria, web, la lista de sus tarifas y el
 nombre del producto en cada país (`product_name`: «Tarifa indexada», «Dynamisch energiecontract», «Pörssisähkö»,
 «Offre à tarification dynamique»…; `product_name_es` y la etiqueta corta `product_short`).
 
-Todos los precios principales (`compra_eur_kwh`) van sin impuestos.
+### Impuestos
+
+Mismo criterio en todos los países y también en las horas previstas: `compra_eur_kwh` va **sin impuestos**, y
+cada hora trae `impuestos_eur_kwh` (`impuesto_electrico` e `iva`) y `compra_con_impuestos_eur_kwh`, el precio final
+por kWh con los tipos vigentes en esa fecha (en España, por ejemplo, el IVA del 10 % y el impuesto eléctrico del
+0,5 % entre el 22 de marzo y el 31 de mayo de 2026). No incluye términos fijos ni de potencia. Tabla de tipos por
+país: [docs de la API](https://electricityprices.v2charge.com/llms.txt).
 
 ### Nombres de las tarifas
 
@@ -291,9 +298,14 @@ Campos: `costeConsumo`, `costePeaje`, `pagoVertido`, `perdidas`, `periodo`, `fec
 
 ## Novedades
 
-- **28-nov-2026** · **¿Cargar hoy o esperar?** Previsión del precio hora a hora hasta 9 días en España y Portugal
-  (`/v1/prices/forecast`, con banda de error), a partir de las previsiones de demanda, eólica y solar de Red
-  Eléctrica. En la web, sección «Próximos días» con el día más barato.
+- **28-nov-2026** · **Impuestos en todos los países**: cada hora (oficial o prevista) trae el precio sin impuestos y
+  el precio final con impuesto eléctrico e IVA del país en esa fecha (`compra_con_impuestos_eur_kwh`); la previsión
+  trae también `rango_con_impuestos_eur_kwh`. En la web, botón «Sin impuestos / Con impuestos» en los 12 idiomas.
+  Francia, Suecia, Finlandia e Italia: la accise, energiskatt y sähkövero pasan de `compra_eur_kwh` a los impuestos.
+
+- **28-nov-2026** · **¿Cargar hoy o esperar?** Previsión del precio hora a hora hasta 9 días en España, Portugal, Francia e
+  Italia (`/v1/prices/forecast`, con banda de error), a partir de las previsiones de demanda, eólica y solar de Red
+  Eléctrica (y de la previsión meteorológica de ECMWF en Francia e Italia). En la web, sección «Próximos días» con el día más barato.
 
 - **24-nov-2026** · **Francia, Suecia y Finlandia**: precios por hora con peajes e impuestos de cada país, en la
   API y en la web (`/fr/`, `/se/`, `/fi/`, cada una en su idioma; Suecia en öre/kWh). Nuevo `GET /v1/countries`
@@ -336,7 +348,7 @@ Mercati Energetici S.p.A. (PUN Index GME), ARERA y Agenzia delle Dogane e dei Mo
 
 ## Aviso
 
-Precios orientativos, sin IVA ni impuesto eléctrico. Cada comercializadora aplica sus propios coeficientes:
+Precios orientativos, sin impuestos y con impuestos (sin términos fijos). Cada comercializadora aplica sus propios coeficientes:
 el precio de tu factura puede variar. Por seguridad y control de uso, la API registra la IP y las peticiones
 durante 31 días.
 
