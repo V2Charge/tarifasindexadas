@@ -298,6 +298,13 @@ Campos: `costeConsumo`, `costePeaje`, `pagoVertido`, `perdidas`, `periodo`, `fec
 
 ## Novedades
 
+- **29-nov-2026** · **Previsión mejorada y hora a hora en la web**: mañana (antes de publicarse) y los dos días
+  siguientes se ven hora a hora con su rango probable. La previsión usa ahora un modelo por cada día de antelación con
+  el precio del último día oficial, y el rango (`rango_eur_kwh`, `rango_con_impuestos_eur_kwh`) se calcula con los
+  errores reales: el precio real cae dentro en unas 8 de cada 10 horas. Error medio por hora en el precio de mercado
+  a 1–8 días: España ~24–34 €/MWh, Italia ~17–30, Francia ~33–57 (probado con la previsión meteorológica tal como se
+  emitió).
+
 - **28-nov-2026** · **Impuestos en todos los países**: cada hora (oficial o prevista) trae el precio sin impuestos y
   el precio final con impuesto eléctrico e IVA del país en esa fecha (`compra_con_impuestos_eur_kwh`); la previsión
   trae también `rango_con_impuestos_eur_kwh`. En la web, botón «Sin impuestos / Con impuestos» en los 12 idiomas.
