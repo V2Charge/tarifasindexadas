@@ -109,7 +109,7 @@ Respuesta de una hora:
 | GET | `/v1/periods?tariff=…&on=…` | Periodo tarifario de cada hora |
 | GET | `/v1/regulated?tariff=…` | Peajes y cargos vigentes |
 | GET | `/v1/countries` | Países disponibles, con su web y sus tarifas |
-| GET | `/v1/prices/forecast?tariff=…&days=7` | Hoy y próximos días: oficial + **previsión** (España, Portugal, Francia e Italia) |
+| GET | `/v1/prices/forecast?tariff=…&days=7` | Hoy y próximos días: oficial + **previsión** (España, Portugal, Francia e Italia; en España también PVPC y mercado OMIE) |
 
 `tariff`: España `2.0TD`, `3.0TD` o `6.1TD` · Portugal (horas de Lisboa; precios con la Tarifa de Acesso às
 Redes, sin IVA):
@@ -268,7 +268,18 @@ formato "País · tarifa (para quién)", en el idioma del país (`name`) y en es
 | `SE2-EON-NORD-VILLA` | Sverige · E.ON Nord Villa 20-25 A (SE2) | Suecia · E.ON Norte vivienda 20-25 A (SE2) |
 
 `product` (opcional): `indexada` (por defecto) o `indexada_con_ajustes` (incluye también los costes de ajuste
-del sistema en 3.0TD y 6.1TD).
+del sistema en 3.0TD y 6.1TD). En España también:
+
+- `pvpc` (solo 2.0TD): PVPC oficial de Red Eléctrica (se publica ~20:15 del día anterior). En
+  `/v1/prices/forecast`, los días sin publicar se **estiman** a partir del precio del mercado (`forecast: true`,
+  con `rango_eur_kwh`): mañana desde ~13:00 con el mercado ya publicado y los días siguientes con el previsto.
+  Error medio por hora: ~1–1,7 c€/kWh con el mercado publicado y ~2 c€/kWh con el previsto (1–5 días); `official_until`
+  es el último día con PVPC oficial.
+- `omie`: precio del mercado diario de España en €/kWh (sin peajes, cargos ni pérdidas), oficial y previsto.
+
+```
+GET /v1/prices/forecast?tariff=2.0TD&product=pvpc&days=7
+```
 
 ### Rutas por fecha (compatibles con flujos Node-RED existentes)
 
@@ -297,6 +308,11 @@ Campos: `costeConsumo`, `costePeaje`, `pagoVertido`, `perdidas`, `periodo`, `fec
 | Node-RED | [examples/node-red/flow.json](examples/node-red/flow.json) |
 
 ## Novedades
+
+- **5-dic-2026** · **PVPC y mercado OMIE en la previsión**: nuevos productos `pvpc` (2.0TD) y `omie`. Con
+  `product=pvpc`, `/v1/prices/forecast` da el PVPC de mañana **estimado desde las 13:00**, antes de que Red Eléctrica
+  publique el oficial (~20:15), y la previsión de los días siguientes, con su rango; con `product=omie`, el precio del
+  mercado diario oficial y previsto. Mismo formato de hora que el resto de precios.
 
 - **29-nov-2026** · **Previsión mejorada y hora a hora en la web**: mañana (antes de publicarse) y los dos días
   siguientes se ven hora a hora con su rango probable. La previsión usa ahora un modelo por cada día de antelación con
