@@ -109,7 +109,7 @@ Respuesta de una hora:
 | GET | `/v1/periods?tariff=…&on=…` | Periodo tarifario de cada hora |
 | GET | `/v1/regulated?tariff=…` | Peajes y cargos vigentes |
 | GET | `/v1/countries` | Países disponibles, con su web y sus tarifas |
-| GET | `/v1/prices/forecast?tariff=…&days=7` | Hoy y próximos días: oficial + **previsión** (España, Portugal, Francia e Italia; en España también PVPC y mercado OMIE) |
+| GET | `/v1/prices/forecast?tariff=…&days=7` | Hoy y próximos días: oficial + **previsión** (España, Portugal, Francia, Italia y Países Bajos; en España también PVPC y mercado OMIE) |
 
 `tariff`: España `2.0TD`, `3.0TD` o `6.1TD` · Portugal (horas de Lisboa; precios con la Tarifa de Acesso às
 Redes, sin IVA):
@@ -308,6 +308,12 @@ Campos: `costeConsumo`, `costePeaje`, `pagoVertido`, `perdidas`, `periodo`, `fec
 | Node-RED | [examples/node-red/flow.json](examples/node-red/flow.json) |
 
 ## Novedades
+
+- **6-dic-2026** · **Previsión en Países Bajos**: `/v1/prices/forecast?tariff=NL` (y `NL-SCHIJF3/4/5`) da los
+  próximos días del contrato dinámico con su rango, y la web `/nl/` tiene la sección «Komende dagen». Se calcula con la
+  previsión meteorológica de ECMWF en Países Bajos y Alemania (el precio holandés va muy ligado al alemán). Error medio
+  por hora en el precio de mercado a 1–8 días: ~29–49 €/MWh, frente a 57 repitiendo la última semana (probado con la
+  previsión meteorológica tal como se emitió).
 
 - **5-dic-2026** · **PVPC y mercado OMIE en la previsión**: nuevos productos `pvpc` (2.0TD) y `omie`. Con
   `product=pvpc`, `/v1/prices/forecast` da el PVPC de mañana **estimado desde las 13:00**, antes de que Red Eléctrica
