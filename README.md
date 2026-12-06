@@ -1,8 +1,8 @@
-# Tarifas indexadas · Precio de la luz hora a hora en 12 países de Europa
+# Tarifas indexadas · Precio de la luz hora a hora en 14 países de Europa
 
 **[electricityprices.v2charge.com](https://electricityprices.v2charge.com)** — precio horario de la luz con
 tarifa indexada en **España** (2.0TD, 3.0TD y 6.1TD) y en **Portugal** (simples, bi-horária, tri-horária, BTE
-y media tensión), **Países Bajos** (contrato dinámico), **Dinamarca**, **Estonia**, **Letonia**, **Lituania**,
+y media tensión), **Países Bajos** (contrato dinámico), **Alemania** (con § 14a Modul 3), **Bélgica**, **Dinamarca**, **Estonia**, **Letonia**, **Lituania**,
 **Austria**, **Francia** (offre dynamique), **Suecia** (SE1–SE4), **Finlandia** (pörssisähkö) e **Italia** (PUN), hoy y mañana. Precio de compra y de venta de excedentes
 de autoconsumo. Con **API REST pública y gratuita**, sin registro. Una web por país en su idioma (la portada elige
 según el idioma del navegador).
@@ -18,6 +18,8 @@ según el idioma del navegador).
 | España | https://electricityprices.v2charge.com/ · mañana: https://electricityprices.v2charge.com/precio-luz-manana |
 | Portugal (português) | https://electricityprices.v2charge.com/pt/ |
 | Países Bajos (Nederlands) | https://electricityprices.v2charge.com/nl/ |
+| Alemania (Deutsch) | https://electricityprices.v2charge.com/de/ |
+| Bélgica (Nederlands) | https://electricityprices.v2charge.com/be/ |
 | Dinamarca (dansk) | https://electricityprices.v2charge.com/dk/ |
 | Austria (Deutsch) | https://electricityprices.v2charge.com/at/ |
 | Estonia (eesti) | https://electricityprices.v2charge.com/ee/ |
@@ -35,7 +37,8 @@ según el idioma del navegador).
 
 - **Precio de hoy y de mañana**, hora a hora, para 2.0TD, 3.0TD y 6.1TD (Península) y para Portugal
   continental (BTN simples, bi-horária y tri-horária; BTN > 20,7 kVA; BTE y MT tetra-horárias; ciclo diário y
-  semanal), Países Bajos (contrato dinámico, con y sin energiebelasting y btw), Dinamarca (12 distribuidores),
+  semanal), Países Bajos (contrato dinámico, con y sin energiebelasting y btw), Alemania (10 grandes
+  Netzbetreiber, también con § 14a Modul 3), Bélgica (Fluvius, ORES, RESA y Sibelga), Dinamarca (12 distribuidores),
   Estonia, Letonia, Lituania, Austria (14 zonas de red), Francia (TURPE en Base y Heures creuses), Suecia (13
   combinaciones de zona y distribuidora), Finlandia (16 tarifas de 6 distribuidoras) e Italia (PUN horario con
   transporte, oneri y accise).
@@ -109,7 +112,7 @@ Respuesta de una hora:
 | GET | `/v1/periods?tariff=…&on=…` | Periodo tarifario de cada hora |
 | GET | `/v1/regulated?tariff=…` | Peajes y cargos vigentes |
 | GET | `/v1/countries` | Países disponibles, con su web y sus tarifas |
-| GET | `/v1/prices/forecast?tariff=…&days=7` | Hoy y próximos días: oficial + **previsión** (España, Portugal, Francia, Italia y Países Bajos; en España también PVPC y mercado OMIE) |
+| GET | `/v1/prices/forecast?tariff=…&days=7` | Hoy y próximos días: oficial + **previsión** (España, Portugal, Francia, Italia, Países Bajos, Alemania y Bélgica; en España también PVPC y mercado OMIE) |
 
 `tariff`: España `2.0TD`, `3.0TD` o `6.1TD` · Portugal (horas de Lisboa; precios con la Tarifa de Acesso às
 Redes, sin IVA):
@@ -129,6 +132,14 @@ Países Bajos: contrato dinámico (hora de Ámsterdam, sin periodos) por tramo d
 10.000 kWh/año), `NL-SCHIJF3` (10–50 MWh), `NL-SCHIJF4` (50 MWh – 10 GWh) y `NL-SCHIJF5` (más de 10 GWh). En la
 web neerlandesa se muestra por defecto el precio con energiebelasting y btw (`compra_con_impuestos_eur_kwh`), que es
 el que publican allí las comercializadoras dinámicas. No incluye costes fijos (netbeheer, vastrecht).
+
+Alemania (`DE-WESTNETZ`, `DE-BAYERNWERK`, `DE-NETZEBW`, `DE-EDIS`, `DE-AVACON`, `DE-MITNETZ`, `DE-SHNETZ`,
+`DE-BERLIN`, `DE-HAMBURG`, `DE-EWE`): Netzentgelt 2026 de cada Netzbetreiber, Konzessionsabgabe, Umlagen
+(KWKG, Offshore, Aufschlag für besondere Netznutzung), Stromsteuer y MwSt.; con `-14A` (p. ej. `DE-WESTNETZ-14A`),
+el Netzentgelt por franjas del § 14a Modul 3 (HT/ST/NT) para wallbox o bomba de calor. Sin Grundpreis ni
+Messstellenbetrieb. Bélgica (`BE-FLUVIUS-ANTWERPEN` y las otras 7 zonas de Fluvius, `BE-ORES`, `BE-RESA`,
+`BE-SIBELGA`, con `-BIHORAIRE` e `-IMPACT` donde existen): tarifa de red por kWh con transporte (Elia), recargos y
+certificados verdes, bijzondere accijns y 6 % de IVA; sin el capaciteitstarief flamenco (es por kW) ni cuotas fijas.
 
 Dinamarca (`DK-RADIUS`, `DK-CERIUS`, `DK-N1`… por distribuidor), Estonia (`EE-VORK1/2/4/5`), Letonia
 (`LV-PAMATA`, `LV-SPECIALAIS`), Lituania (`LT-STANDARTINIS-1/2/4`, `LT-EFEKTYVUS-1/2/4`, `LT-NAMAI-1/2`) y Austria
@@ -266,6 +277,41 @@ formato "País · tarifa (para quién)", en el idioma del país (`name`) y en es
 | `SE3-EON-STHLM-VILLA16` | Sverige · E.ON Stockholm Villa 16 A (SE3) | Suecia · E.ON Estocolmo vivienda 16 A (SE3) |
 | `SE3-EON-STHLM-LGH` | Sverige · E.ON Stockholm Lägenhet (SE3) | Suecia · E.ON Estocolmo apartamento (SE3) |
 | `SE2-EON-NORD-VILLA` | Sverige · E.ON Nord Villa 20-25 A (SE2) | Suecia · E.ON Norte vivienda 20-25 A (SE2) |
+| `BE-FLUVIUS-ANTWERPEN` | België · Fluvius Antwerpen (digitale meter) | Bélgica · Fluvius Antwerpen (contador digital) |
+| `BE-FLUVIUS-HALLE-VILVOORDE` | België · Fluvius Halle-Vilvoorde (digitale meter) | Bélgica · Fluvius Halle-Vilvoorde (contador digital) |
+| `BE-FLUVIUS-IMEWO` | België · Fluvius Imewo (digitale meter) | Bélgica · Fluvius Imewo (contador digital) |
+| `BE-FLUVIUS-KEMPEN` | België · Fluvius Kempen (digitale meter) | Bélgica · Fluvius Kempen (contador digital) |
+| `BE-FLUVIUS-LIMBURG` | België · Fluvius Limburg (digitale meter) | Bélgica · Fluvius Limburg (contador digital) |
+| `BE-FLUVIUS-MIDDEN-VLAANDEREN` | België · Fluvius Midden-Vlaanderen (digitale meter) | Bélgica · Fluvius Midden-Vlaanderen (contador digital) |
+| `BE-FLUVIUS-WEST` | België · Fluvius West (digitale meter) | Bélgica · Fluvius West (contador digital) |
+| `BE-FLUVIUS-ZENNE-DIJLE` | België · Fluvius Zenne-Dijle (digitale meter) | Bélgica · Fluvius Zenne-Dijle (contador digital) |
+| `BE-ORES` | Belgique · ORES Assets (monohoraire) | Bélgica · ORES Assets (monohorario) |
+| `BE-ORES-BIHORAIRE` | Belgique · ORES Assets (bihoraire) | Bélgica · ORES Assets (bihorario) |
+| `BE-ORES-IMPACT` | Belgique · ORES Assets (tarif Impact) | Bélgica · ORES Assets (tarifa Impact) |
+| `BE-RESA` | Belgique · RESA (monohoraire) | Bélgica · RESA (monohorario) |
+| `BE-RESA-BIHORAIRE` | Belgique · RESA (bihoraire) | Bélgica · RESA (bihorario) |
+| `BE-RESA-IMPACT` | Belgique · RESA (tarif Impact) | Bélgica · RESA (tarifa Impact) |
+| `BE-SIBELGA` | Belgique · Sibelga Bruxelles (monohoraire) | Bélgica · Sibelga Bruselas (monohorario) |
+| `BE-SIBELGA-BIHORAIRE` | Belgique · Sibelga Bruxelles (bihoraire) | Bélgica · Sibelga Bruselas (bihorario) |
+| `DE-WESTNETZ` | Deutschland · Westnetz (Niederspannung) | Alemania · Westnetz (baja tensión) |
+| `DE-WESTNETZ-14A` | Deutschland · Westnetz (Niederspannung, § 14a Modul 1+3) | Alemania · Westnetz (baja tensión, § 14a módulo 3: peaje por franjas) |
+| `DE-BAYERNWERK` | Deutschland · Bayernwerk Netz (Niederspannung) | Alemania · Bayernwerk Netz (baja tensión) |
+| `DE-BAYERNWERK-14A` | Deutschland · Bayernwerk Netz (Niederspannung, § 14a Modul 1+3) | Alemania · Bayernwerk Netz (baja tensión, § 14a módulo 3: peaje por franjas) |
+| `DE-NETZEBW` | Deutschland · Netze BW (Niederspannung) | Alemania · Netze BW (baja tensión) |
+| `DE-NETZEBW-14A` | Deutschland · Netze BW (Niederspannung, § 14a Modul 1+3) | Alemania · Netze BW (baja tensión, § 14a módulo 3: peaje por franjas) |
+| `DE-EDIS` | Deutschland · E.DIS Netz (Niederspannung) | Alemania · E.DIS Netz (baja tensión) |
+| `DE-EDIS-14A` | Deutschland · E.DIS Netz (Niederspannung, § 14a Modul 1+3) | Alemania · E.DIS Netz (baja tensión, § 14a módulo 3: peaje por franjas) |
+| `DE-AVACON` | Deutschland · Avacon Netz (Niederspannung) | Alemania · Avacon Netz (baja tensión) |
+| `DE-AVACON-14A` | Deutschland · Avacon Netz (Niederspannung, § 14a Modul 1+3) | Alemania · Avacon Netz (baja tensión, § 14a módulo 3: peaje por franjas) |
+| `DE-MITNETZ` | Deutschland · MITNETZ STROM (Niederspannung) | Alemania · MITNETZ STROM (baja tensión) |
+| `DE-MITNETZ-14A` | Deutschland · MITNETZ STROM (Niederspannung, § 14a Modul 1+3) | Alemania · MITNETZ STROM (baja tensión, § 14a módulo 3: peaje por franjas) |
+| `DE-SHNETZ` | Deutschland · Schleswig-Holstein Netz (Niederspannung) | Alemania · Schleswig-Holstein Netz (baja tensión) |
+| `DE-SHNETZ-14A` | Deutschland · Schleswig-Holstein Netz (Niederspannung, § 14a Modul 1+3) | Alemania · Schleswig-Holstein Netz (baja tensión, § 14a módulo 3: peaje por franjas) |
+| `DE-BERLIN` | Deutschland · Stromnetz Berlin (Niederspannung) | Alemania · Stromnetz Berlin (baja tensión) |
+| `DE-BERLIN-14A` | Deutschland · Stromnetz Berlin (Niederspannung, § 14a Modul 1+3) | Alemania · Stromnetz Berlin (baja tensión, § 14a módulo 3: peaje por franjas) |
+| `DE-HAMBURG` | Deutschland · Hamburger Energienetze (Niederspannung) | Alemania · Hamburger Energienetze (baja tensión) |
+| `DE-EWE` | Deutschland · EWE NETZ (Niederspannung) | Alemania · EWE NETZ (baja tensión) |
+| `DE-EWE-14A` | Deutschland · EWE NETZ (Niederspannung, § 14a Modul 1+3) | Alemania · EWE NETZ (baja tensión, § 14a módulo 3: peaje por franjas) |
 
 `product` (opcional): `indexada` (por defecto) o `indexada_con_ajustes` (incluye también los costes de ajuste
 del sistema en 3.0TD y 6.1TD). En España también:
@@ -308,6 +354,12 @@ Campos: `costeConsumo`, `costePeaje`, `pagoVertido`, `perdidas`, `periodo`, `fec
 | Node-RED | [examples/node-red/flow.json](examples/node-red/flow.json) |
 
 ## Novedades
+
+- **6-dic-2026** · **Alemania y Bélgica**: precio por hora de un contrato dinámico con la red de cada
+  distribuidora (10 grandes Netzbetreiber en Alemania, con la variante § 14a Modul 3; Fluvius, ORES, RESA y Sibelga
+  en Bélgica), con y sin impuestos, para hoy y mañana, y previsión de los próximos días con su rango
+  (`/v1/prices/forecast`). Webs en alemán (`/de/`) y neerlandés (`/be/`). Error medio por hora de la previsión del
+  mercado a 1–8 días: Alemania ~29–48 €/MWh y Bélgica ~28–48, frente a 57–62 repitiendo la última semana.
 
 - **6-dic-2026** · **Previsión en Países Bajos**: `/v1/prices/forecast?tariff=NL` (y `NL-SCHIJF3/4/5`) da los
   próximos días del contrato dinámico con su rango, y la web `/nl/` tiene la sección «Komende dagen». Se calcula con la
@@ -369,7 +421,8 @@ Campos: `costeConsumo`, `costePeaje`, `pagoVertido`, `perdidas`, `periodo`, `fec
 
 Datos oficiales de OMIE, Red Eléctrica (ESIOS), CNMC y el Ministerio para la Transición Ecológica; para
 Portugal, OMIE, ERSE y E-REDES; para Países Bajos, ENTSO-E Transparency Platform (con EnergyZero como respaldo)
-y Belastingdienst; Dinamarca, Energinet (DataHub); Estonia, Elektrilevi y Elering; Letonia, Sadales tīkls y AST;
+y Belastingdienst; Alemania, ENTSO-E (con Energy-Charts del Fraunhofer ISE como respaldo), los Preisblätter de
+los Netzbetreiber y netztransparenz.de; Bélgica, ENTSO-E, Vlaamse Nutsregulator, CWaPE, Brugel y FOD Financiën; Dinamarca, Energinet (DataHub); Estonia, Elektrilevi y Elering; Letonia, Sadales tīkls y AST;
 Lituania, ESO y VERT; Austria, E-Control; Francia, CRE (TURPE 7) y ENTSO-E; Suecia, Skatteverket y las
 distribuidoras (Ellevio, Vattenfall Eldistribution, E.ON Energidistribution); Finlandia, Verohallinto y las
 distribuidoras (Caruna, Elenia, Helen Sähköverkko, Järvi-Suomen Energia, Oulun Energia); Italia, Gestore dei
