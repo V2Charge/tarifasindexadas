@@ -1,9 +1,10 @@
-# Tarifas indexadas · Precio de la luz hora a hora en 14 países de Europa
+# Tarifas indexadas · Precio de la luz hora a hora en 24 países de Europa
 
 **[electricityprices.v2charge.com](https://electricityprices.v2charge.com)** — precio horario de la luz con
 tarifa indexada en **España** (2.0TD, 3.0TD y 6.1TD) y en **Portugal** (simples, bi-horária, tri-horária, BTE
 y media tensión), **Países Bajos** (contrato dinámico), **Alemania** (con § 14a Modul 3), **Bélgica**, **Dinamarca**, **Estonia**, **Letonia**, **Lituania**,
-**Austria**, **Francia** (offre dynamique), **Suecia** (SE1–SE4), **Finlandia** (pörssisähkö) e **Italia** (PUN), hoy y mañana. Precio de compra y de venta de excedentes
+**Austria**, **Francia** (offre dynamique), **Suecia** (SE1–SE4), **Finlandia** (pörssisähkö), **Italia** (PUN), **Chequia**, **Polonia**, **Noruega**, **Irlanda**,
+**Grecia**, **Eslovenia**, **Rumanía**, **Luxemburgo**, **Hungría** y **Eslovaquia**, hoy y mañana. Precio de compra y de venta de excedentes
 de autoconsumo. Con **API REST pública y gratuita**, sin registro. Una web por país en su idioma (la portada elige
 según el idioma del navegador).
 
@@ -29,6 +30,16 @@ según el idioma del navegador).
 | Suecia (svenska) | https://electricityprices.v2charge.com/se/ |
 | Finlandia (suomi) | https://electricityprices.v2charge.com/fi/ |
 | Italia (italiano) | https://electricityprices.v2charge.com/it/ |
+| Chequia (čeština) | https://electricityprices.v2charge.com/cz/ |
+| Polonia (polski) | https://electricityprices.v2charge.com/pl/ |
+| Noruega (norsk) | https://electricityprices.v2charge.com/no/ |
+| Irlanda (English) | https://electricityprices.v2charge.com/ie/ |
+| Grecia (ελληνικά) | https://electricityprices.v2charge.com/gr/ |
+| Eslovenia (slovenščina) | https://electricityprices.v2charge.com/si/ |
+| Rumanía (română) | https://electricityprices.v2charge.com/ro/ |
+| Luxemburgo (français) | https://electricityprices.v2charge.com/lu/ |
+| Hungría (magyar) | https://electricityprices.v2charge.com/hu/ |
+| Eslovaquia (slovenčina) | https://electricityprices.v2charge.com/sk/ |
 | Países disponibles (API) | `https://electricityprices.v2charge.com/v1/countries` |
 | API | `https://electricityprices.v2charge.com/v1/…` (también en el dominio anterior) |
 | Guía para asistentes de IA | https://electricityprices.v2charge.com/llms.txt |
@@ -41,7 +52,9 @@ según el idioma del navegador).
   Netzbetreiber, también con § 14a Modul 3), Bélgica (Fluvius, ORES, RESA y Sibelga), Dinamarca (12 distribuidores),
   Estonia, Letonia, Lituania, Austria (14 zonas de red), Francia (TURPE en Base y Heures creuses), Suecia (13
   combinaciones de zona y distribuidora), Finlandia (16 tarifas de 6 distribuidoras) e Italia (PUN horario con
-  transporte, oneri y accise).
+  transporte, oneri y accise). Novedades de diciembre de 2026: Chequia, Polonia, Noruega, Irlanda, Grecia, Eslovenia,
+  Rumanía, Luxemburgo, Hungría y Eslovaquia, con las tarifas de red (peajes) separadas de los impuestos, y el precio
+  oficial de los excedentes de autoconsumo con el PVPC (`product=pvpc`).
 - **Precio de ahora** destacado en la web, con las próximas horas y la más barata de las siguientes 12 h;
   en el móvil, vista de lista hora a hora.
 - **Compra y venta**: precio de la energía consumida y valor de los excedentes vertidos.
