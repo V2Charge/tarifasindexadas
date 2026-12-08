@@ -164,6 +164,18 @@ franjas (horas punta/valle × invierno noviembre–marzo / verano); horas valle 
 las fija para cada contador). Suecia (`SE3-ELLEVIO`, `SE3-VATTENFALL-T4`, `SE4-EON-SYD-VILLA`…): zona SE1–SE4 +
 distribuidora, con överföringsavgift; peajes en coronas pasados a € con el cambio del BCE.
 Finlandia (`FI-CARUNA-YLEIS`, `FI-ELENIA-YO`, `FI-HELEN-AIKA`…): siirtomaksu de cada distribuidora.
+Chequia (`CZ-CEZ-D02D`, `CZ-EGD-D02D`, `CZ-PRE-D02D` y las `-D61D` de fin de semana), Polonia (`PL-TAURON-G11/G12/G12W`,
+`PL-PGE-`, `PL-ENEA-`, `PL-ENERGA-`, `PL-STOEN-`), Hungría (`HU-MVM-D`), Rumanía (`RO-RER`, `RO-DEER`, `RO-DEO`,
+`RO-DELGAZ`) y Eslovaquia (`SK-ZSD-D1/D2`, `SK-SSD-D1/D2`): mercado diario por cuarto de hora más la tarifa de red
+regulada de cada operador (con sus franjas) y los cargos del país, en hora local; la API siempre responde en euros
+por kWh y la web muestra la moneda local (CZK, PLN, HUF, RON). Noruega (`NO1-ELVIA`, `NO2-LEDE`, `NO3-TENSIO-TS`,
+`NO4-ARVA`, `NO5-BKK`…): zona NO1–NO5 + distribuidora, con el nettleie por franjas; las tarifas del norte (Arva,
+Barents Nett) van sin mva y, en Finnmark, sin elavgift. Irlanda (`IE-ELECTRIC-IRELAND-DYNAMIC`,
+`IE-ENERGIA-SMART-TRACK`, `IE-BORD-GAIS-SMART-DYNAMIC`), Grecia (`GR-DYNAMIC`), Eslovenia (`SI-PETROL-DINAMICNA`) y
+Luxemburgo (`LU-ENOVOS-DYNAMIC`): contratos dinámicos de contador inteligente con los peajes de red y los impuestos
+de cada país. Los peajes (tarifas de red) van siempre separados de los impuestos y se actualizan cuando el regulador
+los modifica.
+
 Italia (`IT-DOMESTICO`): PUN Index GME horario + pérdidas, transporte y oneri ASOS/ARIM; `period` es la
 fascia F1/F2/F3 y `venta_eur_kwh` el PUN. Fonte PUN: Gestore dei Mercati Energetici S.p.A.
 
@@ -325,6 +337,51 @@ formato "País · tarifa (para quién)", en el idioma del país (`name`) y en es
 | `DE-HAMBURG` | Deutschland · Hamburger Energienetze (Niederspannung) | Alemania · Hamburger Energienetze (baja tensión) |
 | `DE-EWE` | Deutschland · EWE NETZ (Niederspannung) | Alemania · EWE NETZ (baja tensión) |
 | `DE-EWE-14A` | Deutschland · EWE NETZ (Niederspannung, § 14a Modul 1+3) | Alemania · EWE NETZ (baja tensión, § 14a módulo 3: peaje por franjas) |
+| `CZ-CEZ-D02D` | Česko · ČEZ Distribuce D02d (domácnost, jednotarifní) | Chequia · ČEZ Distribuce D02d (hogar, tarifa única) |
+| `CZ-EGD-D02D` | Česko · EG.D D02d (domácnost, jednotarifní) | Chequia · EG.D D02d (hogar, tarifa única) |
+| `CZ-PRE-D02D` | Česko · PREdistribuce D02d (domácnost, jednotarifní) | Chequia · PREdistribuce D02d (hogar, tarifa única) |
+| `CZ-CEZ-D61D` | Česko · ČEZ Distribuce D61d (víkendový režim) | Chequia · ČEZ Distribuce D61d (tarifa de fin de semana) |
+| `CZ-EGD-D61D` | Česko · EG.D D61d (víkendový režim) | Chequia · EG.D D61d (tarifa de fin de semana) |
+| `CZ-PRE-D61D` | Česko · PREdistribuce D61d (víkendový režim) | Chequia · PREdistribuce D61d (tarifa de fin de semana) |
+| `PL-TAURON-G11` | Polska · Tauron Dystrybucja G11 (całodobowa) | Polonia · Tauron Dystrybucja G11 (tarifa plana) |
+| `PL-TAURON-G12` | Polska · Tauron Dystrybucja G12 (dzień/noc) | Polonia · Tauron Dystrybucja G12 (día/noche) |
+| `PL-TAURON-G12W` | Polska · Tauron Dystrybucja G12w (weekendy tańsze) | Polonia · Tauron Dystrybucja G12w (fines de semana baratos) |
+| `PL-PGE-G11` | Polska · PGE Dystrybucja G11 (całodobowa) | Polonia · PGE Dystrybucja G11 (tarifa plana) |
+| `PL-PGE-G12` | Polska · PGE Dystrybucja G12 (dzień/noc) | Polonia · PGE Dystrybucja G12 (día/noche) |
+| `PL-ENEA-G11` | Polska · Enea Operator G11 (całodobowa) | Polonia · Enea Operator G11 (tarifa plana) |
+| `PL-ENEA-G12` | Polska · Enea Operator G12 (dzień/noc) | Polonia · Enea Operator G12 (día/noche) |
+| `PL-ENEA-G12W` | Polska · Enea Operator G12w (weekendy tańsze) | Polonia · Enea Operator G12w (fines de semana baratos) |
+| `PL-ENERGA-G11` | Polska · Energa-Operator G11 (całodobowa) | Polonia · Energa-Operator G11 (tarifa plana) |
+| `PL-ENERGA-G12` | Polska · Energa-Operator G12 (dzień/noc) | Polonia · Energa-Operator G12 (día/noche) |
+| `PL-ENERGA-G12W` | Polska · Energa-Operator G12w (weekendy tańsze) | Polonia · Energa-Operator G12w (fines de semana baratos) |
+| `PL-STOEN-G11` | Polska · Stoen Operator G11 (całodobowa) | Polonia · Stoen Operator G11 (tarifa plana) |
+| `PL-STOEN-G12` | Polska · Stoen Operator G12 (dzień/noc) | Polonia · Stoen Operator G12 (día/noche) |
+| `PL-STOEN-G12W` | Polska · Stoen Operator G12w (weekendy tańsze) | Polonia · Stoen Operator G12w (fines de semana baratos) |
+| `NO1-ELVIA` | Norge · Elvia (NO1, privat) | Noruega · Elvia (NO1, hogares) |
+| `NO1-GLITRE` | Norge · Glitre Nett (NO1, privat) | Noruega · Glitre Nett (NO1, hogares) |
+| `NO2-LEDE` | Norge · Lede (NO2, privat) | Noruega · Lede (NO2, hogares) |
+| `NO2-LNETT` | Norge · Lnett (NO2, privat) | Noruega · Lnett (NO2, hogares) |
+| `NO3-TENSIO-TS` | Norge · Tensio TS (NO3, privat) | Noruega · Tensio TS (NO3, hogares) |
+| `NO3-TENSIO-TN` | Norge · Tensio TN (NO3, privat) | Noruega · Tensio TN (NO3, hogares) |
+| `NO3-LINJA` | Norge · Linja (NO3, privat) | Noruega · Linja (NO3, hogares) |
+| `NO4-ARVA` | Norge · Arva (NO4, privat, sin mva) | Noruega · Arva (NO4, hogares, sin IVA) |
+| `NO4-BARENTS-NETT` | Norge · Barents Nett (NO4, Finnmark, sin mva ni elavgift) | Noruega · Barents Nett (NO4, Finnmark, sin IVA ni impuesto eléctrico) |
+| `NO5-BKK` | Norge · BKK Nett (NO5, privat) | Noruega · BKK Nett (NO5, hogares) |
+| `IE-ELECTRIC-IRELAND-DYNAMIC` | Ireland · Electric Ireland Dynamic Price Plan (smart meter) | Irlanda · Electric Ireland precio dinámico (contador inteligente) |
+| `IE-ENERGIA-SMART-TRACK` | Ireland · Energia Smart Track (smart meter) | Irlanda · Energia Smart Track (contador inteligente) |
+| `IE-BORD-GAIS-SMART-DYNAMIC` | Ireland · Bord Gáis Energy Smart Dynamic (smart meter) | Irlanda · Bord Gáis Energy Smart Dynamic (contador inteligente) |
+| `GR-DYNAMIC` | Ελλάδα · Δυναμικό οικιακό (έξυπνος μετρητής) | Grecia · Dinámica doméstica (contador inteligente) |
+| `SI-PETROL-DINAMICNA` | Slovenija · Petrol dinamični cenik (gospodinjstvo, 15-minutni števec) | Eslovenia · Petrol precio dinámico (hogar, contador de 15 minutos) |
+| `RO-RER` | România · Rețele Electrice România (casnic, contor inteligent) | Rumanía · Rețele Electrice România (hogar, contador inteligente) |
+| `RO-DEER` | România · Distribuție Energie Electrică România (casnic, contor inteligent) | Rumanía · Distribuție Energie Electrică România (hogar, contador inteligente) |
+| `RO-DEO` | România · Distribuție Energie Oltenia (casnic, contor inteligent) | Rumanía · Distribuție Energie Oltenia (hogar, contador inteligente) |
+| `RO-DELGAZ` | România · Delgaz Grid (casnic, contor inteligent) | Rumanía · Delgaz Grid (hogar, contador inteligente) |
+| `LU-ENOVOS-DYNAMIC` | Luxembourg · dynamic naturstroum Enovos (ménages, compteur Smarty) | Luxemburgo · dynamic naturstroum de Enovos (hogares, contador Smarty) |
+| `HU-MVM-D` | Magyarország · MVM Next „D” árszabás (lakossági, a kedvezményes sávhatár felett) | Hungría · MVM Next tarifa «D» (hogar, por encima del tramo bonificado) |
+| `SK-ZSD-D1` | Slovensko · Dynamická cena ZSE, distribúcia ZSD (domácnosť, sadzba D1) | Eslovaquia · Precio dinámico ZSE, distribución ZSD (hogar, tarifa D1) |
+| `SK-ZSD-D2` | Slovensko · Dynamická cena ZSE, distribúcia ZSD (domácnosť, sadzba D2) | Eslovaquia · Precio dinámico ZSE, distribución ZSD (hogar, tarifa D2) |
+| `SK-SSD-D1` | Slovensko · Dynamická cena ZSE, distribúcia SSD (domácnosť, sadzba D1) | Eslovaquia · Precio dinámico ZSE, distribución SSD (hogar, tarifa D1) |
+| `SK-SSD-D2` | Slovensko · Dynamická cena ZSE, distribúcia SSD (domácnosť, sadzba D2) | Eslovaquia · Precio dinámico ZSE, distribución SSD (hogar, tarifa D2) |
 
 `product` (opcional): `indexada` (por defecto) o `indexada_con_ajustes` (incluye también los costes de ajuste
 del sistema en 3.0TD y 6.1TD). En España también:
@@ -367,6 +424,14 @@ Campos: `costeConsumo`, `costePeaje`, `pagoVertido`, `perdidas`, `periodo`, `fec
 | Node-RED | [examples/node-red/flow.json](examples/node-red/flow.json) |
 
 ## Novedades
+
+- **8-dic-2026** · **Chequia, Polonia, Noruega, Irlanda, Grecia, Eslovenia, Rumanía, Luxemburgo, Hungría y
+  Eslovaquia**: precio por hora de un contrato dinámico con la red de cada distribuidor, con y sin impuestos, en la
+  API y en la web de cada país en su idioma (`/cz/`, `/pl/`, `/no/`, `/ie/`, `/gr/`, `/si/`, `/ro/`, `/lu/`,
+  `/hu/`, `/sk/`), con la moneda local donde no se usa el euro. Ya son 24 países y 155 tarifas.
+- **8-dic-2026** · **España, excedentes de autoconsumo**: cada hora trae también `venta_eur_kwh`, el precio de
+  venta de los excedentes. Con `product=pvpc` es el precio oficial de excedentes de Red Eléctrica; en la indexada,
+  el precio de venta de mercado.
 
 - **6-dic-2026** · **Alemania y Bélgica**: precio por hora de un contrato dinámico con la red de cada
   distribuidora (10 grandes Netzbetreiber en Alemania, con la variante § 14a Modul 3; Fluvius, ORES, RESA y Sibelga
@@ -440,6 +505,11 @@ Lituania, ESO y VERT; Austria, E-Control; Francia, CRE (TURPE 7) y ENTSO-E; Suec
 distribuidoras (Ellevio, Vattenfall Eldistribution, E.ON Energidistribution); Finlandia, Verohallinto y las
 distribuidoras (Caruna, Elenia, Helen Sähköverkko, Järvi-Suomen Energia, Oulun Energia); Italia, Gestore dei
 Mercati Energetici S.p.A. (PUN Index GME), ARERA y Agenzia delle Dogane e dei Monopoli.
+Chequia, ERÚ y los distribuidores (ČEZ Distribuce, EG.D, PREdistribuce); Polonia, URE y los operadores (Tauron, PGE,
+Enea, Energa, Stoen); Noruega, NVE y los gestores de red; Irlanda, CRU y ESB Networks; Grecia, RAAEY y HEDNO;
+Eslovenia, AGEN-RS, SODO y ELES; Rumanía, ANRE y los distribuidores; Luxemburgo, ILR y Creos; Hungría, MEKH;
+Eslovaquia, los distribuidores (ZSD, SSD). Mercado diario por cuarto de hora: ENTSO-E Transparency Platform
+y, como respaldo, Energy-Charts del Fraunhofer ISE; tipo de cambio del BCE.
 
 ## Aviso
 
