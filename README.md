@@ -4,7 +4,7 @@
 tarifa indexada en **España** (2.0TD, 3.0TD y 6.1TD) y en **Portugal** (simples, bi-horária, tri-horária, BTE
 y media tensión), **Países Bajos** (contrato dinámico), **Alemania** (con § 14a Modul 3), **Bélgica**, **Dinamarca**, **Estonia**, **Letonia**, **Lituania**,
 **Austria**, **Francia** (offre dynamique), **Suecia** (SE1–SE4), **Finlandia** (pörssisähkö), **Italia** (PUN), **Chequia**, **Polonia**, **Noruega**, **Irlanda**,
-**Grecia**, **Eslovenia**, **Rumanía**, **Luxemburgo**, **Hungría** y **Eslovaquia**, hoy y mañana. Precio de compra y de venta de excedentes
+**Grecia**, **Eslovenia**, **Rumanía**, **Luxemburgo**, **Hungría** y **Eslovaquia**, hoy, mañana y previsión de los próximos días. Precio de compra y de venta de excedentes
 de autoconsumo. Con **API REST pública y gratuita**, sin registro. Una web por país en su idioma (la portada elige
 según el idioma del navegador).
 
@@ -55,6 +55,8 @@ según el idioma del navegador).
   transporte, oneri y accise). Novedades de diciembre de 2026: Chequia, Polonia, Noruega, Irlanda, Grecia, Eslovenia,
   Rumanía, Luxemburgo, Hungría y Eslovaquia, con las tarifas de red (peajes) separadas de los impuestos, y el precio
   oficial de los excedentes de autoconsumo con el PVPC (`product=pvpc`).
+- **Previsión de los próximos días** en los 24 países, hora a hora y con su rango probable, para decidir si cargar hoy o
+  esperar (`/v1/prices/forecast`). Es orientativa: cada día pasa a oficial cuando se publica.
 - **Precio de ahora** destacado en la web, con las próximas horas y la más barata de las siguientes 12 h;
   en el móvil, vista de lista hora a hora.
 - **Compra y venta**: precio de la energía consumida y valor de los excedentes vertidos.
@@ -125,7 +127,7 @@ Respuesta de una hora:
 | GET | `/v1/periods?tariff=…&on=…` | Periodo tarifario de cada hora |
 | GET | `/v1/regulated?tariff=…` | Peajes y cargos vigentes |
 | GET | `/v1/countries` | Países disponibles, con su web y sus tarifas |
-| GET | `/v1/prices/forecast?tariff=…&days=7` | Hoy y próximos días: oficial + **previsión** (España, Portugal, Francia, Italia, Países Bajos, Alemania y Bélgica; en España también PVPC y mercado OMIE) |
+| GET | `/v1/prices/forecast?tariff=…&days=7` | Hoy y próximos días: oficial + **previsión** en los 24 países; en España también PVPC y mercado OMIE |
 
 `tariff`: España `2.0TD`, `3.0TD` o `6.1TD` · Portugal (horas de Lisboa; precios con la Tarifa de Acesso às
 Redes, sin IVA):
@@ -425,6 +427,16 @@ Campos: `costeConsumo`, `costePeaje`, `pagoVertido`, `perdidas`, `periodo`, `fec
 
 ## Novedades
 
+- **24-dic-2026** · **Previsión en los 24 países**: `/v1/prices/forecast` da los próximos días hora a hora, con su rango y
+  con y sin impuestos, en todas las tarifas (antes, en 8 países), y la web de cada país tiene la sección de próximos días.
+  `/v1/countries` lo indica con `forecast: true`. Fuera de España y Portugal se usa la meteorología de ECMWF. En las zonas
+  nuevas el error es todavía una estimación; se irá ajustando con los precios reales.
+- **24-dic-2026** · **Tarifas de 2027**: cargadas ya las tarifas de red e impuestos publicados para 2027 en Portugal, Países
+  Bajos, Bélgica, Alemania, Austria, Estonia, Letonia, Lituania, Suecia, Finlandia, Noruega, Chequia, Polonia, Grecia,
+  Eslovenia, Rumanía, Hungría, Luxemburgo y Eslovaquia; se aplican solas desde su fecha. En España e Italia se añadirán en cuanto se
+  publiquen, y en Alemania faltan las de cinco distribuidoras (Westnetz, Bayernwerk, E.DIS, Avacon y SH Netz).
+- **24-dic-2026** · **Correcciones**: impuesto eléctrico de Estonia (0,0021 €/kWh; la subida prevista para mayo de 2026 se
+  anuló) y precio de Bord Gáis (Irlanda) desde el 9-oct-2026.
 - **8-dic-2026** · **Chequia, Polonia, Noruega, Irlanda, Grecia, Eslovenia, Rumanía, Luxemburgo, Hungría y
   Eslovaquia**: precio por hora de un contrato dinámico con la red de cada distribuidor, con y sin impuestos, en la
   API y en la web de cada país en su idioma (`/cz/`, `/pl/`, `/no/`, `/ie/`, `/gr/`, `/si/`, `/ro/`, `/lu/`,
