@@ -427,6 +427,9 @@ Campos: `costeConsumo`, `costePeaje`, `pagoVertido`, `perdidas`, `periodo`, `fec
 
 ## Novedades
 
+- **25-dic-2026** · **Previsión más ajustada en Navidad**: fuera de España y Portugal, los precios previstos para los días
+  laborables de la semana de Navidad salían demasiado altos y ya tienen en cuenta que se consume menos. No cambia el
+  formato de `/v1/prices/forecast`.
 - **24-dic-2026** · **Previsión en los 24 países**: `/v1/prices/forecast` da los próximos días hora a hora, con su rango y
   con y sin impuestos, en todas las tarifas (antes, en 8 países), y la web de cada país tiene la sección de próximos días.
   `/v1/countries` lo indica con `forecast: true`. Fuera de España y Portugal se usa la meteorología de ECMWF. En las zonas
